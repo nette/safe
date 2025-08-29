@@ -7,17 +7,29 @@ use Tester\Assert;
 
 require __DIR__ . '/../bootstrap.php';
 
-
-Assert::error(function () { // php error in callback
-	Assert::same('HELLO', Safe::preg_replace_callback(
-		'#.+#',
-		function ($m) {
-			$a++; // E_NOTICE
-			return strtoupper($m[0]);
-		},
-		'hello'
-	));
-}, E_NOTICE, 'Undefined variable: a');
+if (PHP_VERSION_ID >= 80400) {
+    Assert::error(function () { // php error in callback
+        Assert::same('HELLO', Safe::preg_replace_callback(
+            '#.+#',
+            function ($m) {
+                $a++; // E_WARNING
+                return strtoupper($m[0]);
+            },
+            'hello'
+        ));
+    }, E_WARNING, 'Undefined variable $a');
+} else {
+    Assert::error(function () { // php error in callback
+        Assert::same('HELLO', Safe::preg_replace_callback(
+            '#.+#',
+            function ($m) {
+                $a++; // E_WARNING
+                return strtoupper($m[0]);
+            },
+            'hello'
+        ));
+    }, E_NOTICE, 'Undefined variable: a');
+}
 
 
 Assert::error(function () { // PCRE compile error in callback

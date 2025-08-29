@@ -22,7 +22,7 @@ Assert::exception(function () {
 		$a++;
 		return $a;
 	});
-}, Safe\Exception::class, 'Undefined variable: a');
+}, Safe\Exception::class, PHP_VERSION_ID >= 80400 ? 'Undefined variable $a' : 'Undefined variable: a');
 
 
 // muted error
