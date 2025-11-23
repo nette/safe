@@ -1,11 +1,5 @@
-Nette Safe
-==========
-
-[![Downloads this Month](https://img.shields.io/packagist/dm/nette/safe.svg)](https://packagist.org/packages/nette/safe)
-[![Build Status](https://travis-ci.org/nette/safe.svg?branch=master)](https://travis-ci.org/nette/safe)
-[![Latest Stable Version](https://poser.pugx.org/nette/safe/v/stable)](https://github.com/nette/safe/releases)
-[![License](https://img.shields.io/badge/license-New%20BSD-blue.svg)](https://github.com/nette/safe/blob/master/license.md)
-
+Nette Safe [DISCONTINUED]
+=========================
 
 *PHP functions smarten up to throw exceptions instead of returning false or triggering errors.*
 
