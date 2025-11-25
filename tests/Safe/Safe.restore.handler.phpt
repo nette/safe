@@ -34,7 +34,11 @@ Safe::preg_replace_callback('#.#', function () {
 	$a++;
 }, 'x');
 
-Assert::same('Undefined variable: a', $res);
+if (PHP_VERSION_ID >= 80400) {
+    Assert::same('Undefined variable $a', $res);
+} else {
+    Assert::same('Undefined variable: a', $res);
+}
 
 
 // restores handler on exception inside

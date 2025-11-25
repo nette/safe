@@ -21,7 +21,7 @@ namespace Nette;
  * @method static void apache_setenv(string $variable, string $value, bool $walk_to_top = false) { @throws Safe\ApacheException }
  * @method static array getallheaders() { @throws Safe\ApacheException }
  * @method static void virtual(string $filename) { @throws Safe\ApacheException }
- * @method static void apc_bin_loadfile(string $filename, resource $context = null, int $flags = 0) { @throws Safe\ApcException }
+ * @method static void apc_bin_loadfile(string $filename, ?resource $context = null, int $flags = 0) { @throws Safe\ApcException }
  * @method static array apc_cache_info(string $cache_type = '', bool $limited = false) { @throws Safe\ApcException }
  * @method static void apc_cas(string $key, int $old, int $new) { @throws Safe\ApcException }
  * @method static mixed apc_compile_file(string $filename, bool $atomic = true) { @throws Safe\ApcException }
@@ -40,11 +40,11 @@ namespace Nette;
  * @method static void bzclose(resource $bz) { @throws Safe\Bzip2Exception }
  * @method static void bzflush(resource $bz) { @throws Safe\Bzip2Exception }
  * @method static string bzread(resource $bz, int $length = 1024) { @throws Safe\Bzip2Exception }
- * @method static int bzwrite(resource $bz, string $data, int $length = null) { @throws Safe\Bzip2Exception }
+ * @method static int bzwrite(resource $bz, string $data, ?int $length = null) { @throws Safe\Bzip2Exception }
  * @method static void class_alias(string $original, string $alias, bool $autoload = true) { @throws Safe\ClassobjException }
  * @method static void com_event_sink(object $comobject, object $sinkobject, $sinkinterface = null) { @throws Safe\ComException }
  * @method static void com_load_typelib(string $typelib_name, bool $case_sensitive = true) { @throws Safe\ComException }
- * @method static void com_print_typeinfo(object $comobject, string $dispinterface = null, bool $wantsink = false) { @throws Safe\ComException }
+ * @method static void com_print_typeinfo(object $comobject, ?string $dispinterface = null, bool $wantsink = false) { @throws Safe\ComException }
  * @method static void cubrid_free_result(resource $req_identifier) { @throws Safe\CubridException }
  * @method static string cubrid_get_charset(resource $conn_identifier) { @throws Safe\CubridException }
  * @method static string cubrid_get_client_info() { @throws Safe\CubridException }
@@ -59,7 +59,7 @@ namespace Nette;
  * @method static void cubrid_set_db_parameter(resource $conn_identifier, int $param_type, int $param_value) { @throws Safe\CubridException }
  * @method static string curl_escape(resource $ch, string $str) { @throws Safe\CurlException }
  * @method static mixed curl_exec(resource $ch) { @throws Safe\CurlException }
- * @method static mixed curl_getinfo(resource $ch, int $opt = null) { @throws Safe\CurlException }
+ * @method static mixed curl_getinfo(resource $ch, ?int $opt = null) { @throws Safe\CurlException }
  * @method static resource curl_init(string $url = null) { @throws Safe\CurlException }
  * @method static int curl_multi_errno(resource $mh) { @throws Safe\CurlException }
  * @method static resource curl_multi_init() { @throws Safe\CurlException }
@@ -79,56 +79,56 @@ namespace Nette;
  * @method static \DateTime date_timestamp_set(\DateTime $object, int $unixtimestamp) { @throws Safe\DatetimeException }
  * @method static \DateTime date_timezone_set(\DateTime $object, \DateTimeZone $timezone) { @throws Safe\DatetimeException }
  * @method static array date_sun_info(int $time, float $latitude, float $longitude) { @throws Safe\DatetimeException }
- * @method static mixed date_sunrise(int $timestamp, int $format = SUNFUNCS_RET_STRING, float $latitude = null, float $longitude = null, float $zenith = null, float $gmt_offset = 0) { @throws Safe\DatetimeException }
- * @method static mixed date_sunset(int $timestamp, int $format = SUNFUNCS_RET_STRING, float $latitude = null, float $longitude = null, float $zenith = null, float $gmt_offset = 0) { @throws Safe\DatetimeException }
- * @method static int mktime(int $hour = null, int $minute = null, int $second = null, int $month = null, int $day = null, int $year = null) { @throws Safe\DatetimeException }
+ * @method static mixed date_sunrise(int $timestamp, int $format = SUNFUNCS_RET_STRING, ?float $latitude = null, ?float $longitude = null, ?float $zenith = null, float $gmt_offset = 0) { @throws Safe\DatetimeException }
+ * @method static mixed date_sunset(int $timestamp, int $format = SUNFUNCS_RET_STRING, ?float $latitude = null, ?float $longitude = null, ?float $zenith = null, float $gmt_offset = 0) { @throws Safe\DatetimeException }
+ * @method static int mktime(int $hour = null, ?int $minute = null, ?int $second = null, ?int $month = null, ?int $day = null, ?int $year = null) { @throws Safe\DatetimeException }
  * @method static array strptime(string $date, string $format) { @throws Safe\DatetimeException }
- * @method static int strtotime(string $time, int $now = null) { @throws Safe\DatetimeException }
+ * @method static int strtotime(string $time, ?int $now = null) { @throws Safe\DatetimeException }
  * @method static string timezone_name_from_abbr(string $abbr, int $gmtOffset = -1, int $isdst = -1) { @throws Safe\DatetimeException }
  * @method static void chdir(string $directory) { @throws Safe\DirException }
  * @method static void chroot(string $directory) { @throws Safe\DirException }
  * @method static string getcwd() { @throws Safe\DirException }
- * @method static resource opendir(string $path, resource $context = null) { @throws Safe\DirException }
+ * @method static resource opendir(string $path, ?resource $context = null) { @throws Safe\DirException }
  * @method static void rewinddir(resource $dir_handle = null) { @throws Safe\DirException }
- * @method static array scandir(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING, resource $context = null) { @throws Safe\DirException }
- * @method static resource eio_busy(int $delay, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_chmod(string $path, int $mode, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_chown(string $path, int $uid, int $gid = -1, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_close($fd, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static array scandir(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING, ?resource $context = null) { @throws Safe\DirException }
+ * @method static resource eio_busy(int $delay, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_chmod(string $path, int $mode, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_chown(string $path, int $uid, int $gid = -1, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_close($fd, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
  * @method static resource eio_custom(callable $execute, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
- * @method static resource eio_dup2($fd, $fd2, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_dup2($fd, $fd2, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
  * @method static void eio_event_loop() { @throws Safe\EioException }
- * @method static resource eio_fallocate($fd, int $mode, int $offset, int $length, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_fchmod($fd, int $mode, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_fdatasync($fd, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_fallocate($fd, int $mode, int $offset, int $length, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_fchmod($fd, int $mode, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_fdatasync($fd, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
  * @method static resource eio_fstat($fd, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
  * @method static resource eio_fstatvfs($fd, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
- * @method static resource eio_fsync($fd, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_ftruncate($fd, int $offset = 0, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_futime($fd, float $atime, float $mtime, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_grp(callable $callback, string $data = null) { @throws Safe\EioException }
+ * @method static resource eio_fsync($fd, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_ftruncate($fd, int $offset = 0, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_futime($fd, float $atime, float $mtime, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_grp(callable $callback, ?string $data = null) { @throws Safe\EioException }
  * @method static resource eio_lstat(string $path, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
- * @method static resource eio_mkdir(string $path, int $mode, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_mknod(string $path, int $mode, int $dev, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_nop(int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_readahead($fd, int $offset, int $length, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_readdir(string $path, int $flags, int $pri, callable $callback, string $data = null) { @throws Safe\EioException }
- * @method static resource eio_readlink(string $path, int $pri, callable $callback, string $data = null) { @throws Safe\EioException }
- * @method static resource eio_rename(string $path, string $new_path, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_rmdir(string $path, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_seek($fd, int $offset, int $whence, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_sendfile($out_fd, $in_fd, int $offset, int $length, int $pri = null, callable $callback = null, string $data = null) { @throws Safe\EioException }
+ * @method static resource eio_mkdir(string $path, int $mode, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_mknod(string $path, int $mode, int $dev, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_nop(int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_readahead($fd, int $offset, int $length, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_readdir(string $path, int $flags, int $pri, callable $callback, ?string $data = null) { @throws Safe\EioException }
+ * @method static resource eio_readlink(string $path, int $pri, callable $callback, ?string $data = null) { @throws Safe\EioException }
+ * @method static resource eio_rename(string $path, string $new_path, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_rmdir(string $path, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_seek($fd, int $offset, int $whence, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_sendfile($out_fd, $in_fd, int $offset, int $length, ?int $pri = null, ?callable $callback = null, ?string $data = null) { @throws Safe\EioException }
  * @method static resource eio_stat(string $path, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
  * @method static resource eio_statvfs(string $path, int $pri, callable $callback, $data = null) { @throws Safe\EioException }
- * @method static resource eio_symlink(string $path, string $new_path, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_sync_file_range($fd, int $offset, int $nbytes, int $flags, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_sync(int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_syncfs($fd, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_truncate(string $path, int $offset = 0, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_unlink(string $path, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_utime(string $path, float $atime, float $mtime, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static resource eio_write($fd, string $str, int $length = 0, int $offset = 0, int $pri = EIO_PRI_DEFAULT, callable $callback = null, $data = null) { @throws Safe\EioException }
- * @method static void error_log(string $message, int $message_type = 0, string $destination = null, string $extra_headers = null) { @throws Safe\ErrorfuncException }
+ * @method static resource eio_symlink(string $path, string $new_path, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_sync_file_range($fd, int $offset, int $nbytes, int $flags, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_sync(int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_syncfs($fd, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_truncate(string $path, int $offset = 0, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_unlink(string $path, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_utime(string $path, float $atime, float $mtime, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static resource eio_write($fd, string $str, int $length = 0, int $offset = 0, int $pri = EIO_PRI_DEFAULT, ?callable $callback = null, $data = null) { @throws Safe\EioException }
+ * @method static void error_log(string $message, int $message_type = 0, ?string $destination = null, string $extra_headers = null) { @throws Safe\ErrorfuncException }
  * @method static array proc_get_status(resource $process) { @throws Safe\ExecException }
  * @method static void proc_nice(int $increment) { @throws Safe\ExecException }
  * @method static void finfo_close(resource $finfo) { @throws Safe\FileinfoException }
@@ -137,44 +137,44 @@ namespace Nette;
  * @method static void chgrp(string $filename, $group) { @throws Safe\FilesystemException }
  * @method static void chmod(string $filename, int $mode) { @throws Safe\FilesystemException }
  * @method static void chown(string $filename, $user) { @throws Safe\FilesystemException }
- * @method static void copy(string $source, string $dest, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static void copy(string $source, string $dest, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static float disk_free_space(string $directory) { @throws Safe\FilesystemException }
  * @method static float disk_total_space(string $directory) { @throws Safe\FilesystemException }
  * @method static void fclose(resource $handle) { @throws Safe\FilesystemException }
  * @method static void fflush(resource $handle) { @throws Safe\FilesystemException }
- * @method static string file_get_contents(string $filename, bool $use_include_path = false, resource $context = null, int $offset = 0, int $maxlen = null) { @throws Safe\FilesystemException }
- * @method static int file_put_contents(string $filename, $data, int $flags = 0, resource $context = null) { @throws Safe\FilesystemException }
- * @method static array file(string $filename, int $flags = 0, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static string file_get_contents(string $filename, bool $use_include_path = false, ?resource $context = null, int $offset = 0, ?int $maxlen = null) { @throws Safe\FilesystemException }
+ * @method static int file_put_contents(string $filename, $data, int $flags = 0, ?resource $context = null) { @throws Safe\FilesystemException }
+ * @method static array file(string $filename, int $flags = 0, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static int fileatime(string $filename) { @throws Safe\FilesystemException }
  * @method static int filectime(string $filename) { @throws Safe\FilesystemException }
  * @method static int fileinode(string $filename) { @throws Safe\FilesystemException }
  * @method static int filemtime(string $filename) { @throws Safe\FilesystemException }
  * @method static int fileowner(string $filename) { @throws Safe\FilesystemException }
  * @method static int filesize(string $filename) { @throws Safe\FilesystemException }
- * @method static resource fopen(string $filename, string $mode, bool $use_include_path = false, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static resource fopen(string $filename, string $mode, bool $use_include_path = false, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static int fputcsv(resource $handle, array $fields, string $delimiter = ",", string $enclosure = '"', string $escape_char = "\\") { @throws Safe\FilesystemException }
  * @method static string fread(resource $handle, int $length) { @throws Safe\FilesystemException }
  * @method static void ftruncate(resource $handle, int $size) { @throws Safe\FilesystemException }
- * @method static int fwrite(resource $handle, string $string, int $length = null) { @throws Safe\FilesystemException }
+ * @method static int fwrite(resource $handle, string $string, ?int $length = null) { @throws Safe\FilesystemException }
  * @method static array glob(string $pattern, int $flags = 0) { @throws Safe\FilesystemException }
  * @method static void lchgrp(string $filename, $group) { @throws Safe\FilesystemException }
  * @method static void lchown(string $filename, $user) { @throws Safe\FilesystemException }
  * @method static void link(string $target, string $link) { @throws Safe\FilesystemException }
- * @method static void mkdir(string $pathname, int $mode = 0777, bool $recursive = false, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static void mkdir(string $pathname, int $mode = 0777, bool $recursive = false, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static void move_uploaded_file(string $filename, string $destination) { @throws Safe\FilesystemException }
  * @method static array parse_ini_file(string $filename, bool $process_sections = false, int $scanner_mode = INI_SCANNER_NORMAL) { @throws Safe\FilesystemException }
  * @method static array parse_ini_string(string $ini, bool $process_sections = false, int $scanner_mode = INI_SCANNER_NORMAL) { @throws Safe\FilesystemException }
- * @method static int readfile(string $filename, bool $use_include_path = false, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static int readfile(string $filename, bool $use_include_path = false, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static string readlink(string $path) { @throws Safe\FilesystemException }
  * @method static string realpath(string $path) { @throws Safe\FilesystemException }
- * @method static void rename(string $oldname, string $newname, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static void rename(string $oldname, string $newname, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static void rewind(resource $handle) { @throws Safe\FilesystemException }
- * @method static void rmdir(string $dirname, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static void rmdir(string $dirname, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static void symlink(string $target, string $link) { @throws Safe\FilesystemException }
  * @method static string tempnam(string $dir, string $prefix) { @throws Safe\FilesystemException }
  * @method static resource tmpfile() { @throws Safe\FilesystemException }
- * @method static void touch(string $filename, int $time = null, int $atime = null) { @throws Safe\FilesystemException }
- * @method static void unlink(string $filename, resource $context = null) { @throws Safe\FilesystemException }
+ * @method static void touch(string $filename, ?int $time = null, ?int $atime = null) { @throws Safe\FilesystemException }
+ * @method static void unlink(string $filename, ?resource $context = null) { @throws Safe\FilesystemException }
  * @method static void filter_has_var(int $type, string $variable_name) { @throws Safe\FilterException }
  * @method static mixed filter_input_array(int $type, $definition = null, bool $add_empty = true) { @throws Safe\FilterException }
  * @method static mixed filter_var_array(array $data, $definition = null, bool $add_empty = true) { @throws Safe\FilterException }
@@ -210,7 +210,7 @@ namespace Nette;
  * @method static void gmp_random_seed($seed) { @throws Safe\GmpException }
  * @method static void gnupg_adddecryptkey(resource $identifier, string $fingerprint, string $passphrase) { @throws Safe\GnupgException }
  * @method static void gnupg_addencryptkey(resource $identifier, string $fingerprint) { @throws Safe\GnupgException }
- * @method static void gnupg_addsignkey(resource $identifier, string $fingerprint, string $passphrase = null) { @throws Safe\GnupgException }
+ * @method static void gnupg_addsignkey(resource $identifier, string $fingerprint, ?string $passphrase = null) { @throws Safe\GnupgException }
  * @method static void gnupg_cleardecryptkeys(resource $identifier) { @throws Safe\GnupgException }
  * @method static void gnupg_clearencryptkeys(resource $identifier) { @throws Safe\GnupgException }
  * @method static void gnupg_clearsignkeys(resource $identifier) { @throws Safe\GnupgException }
@@ -228,7 +228,7 @@ namespace Nette;
  * @method static void ibase_close(resource $connection_id = null) { @throws Safe\IbaseException }
  * @method static void ibase_commit_ret(resource $link_or_trans_identifier = null) { @throws Safe\IbaseException }
  * @method static void ibase_commit(resource $link_or_trans_identifier = null) { @throws Safe\IbaseException }
- * @method static resource ibase_connect(string $database = null, string $username = null, string $password = null, string $charset = null, int $buffers = null, int $dialect = null, string $role = null, int $sync = null) { @throws Safe\IbaseException }
+ * @method static resource ibase_connect(string $database = null, ?string $username = null, ?string $password = null, ?string $charset = null, ?int $buffers = null, ?int $dialect = null, ?string $role = null, ?int $sync = null) { @throws Safe\IbaseException }
  * @method static void ibase_delete_user(resource $service_handle, string $user_name) { @throws Safe\IbaseException }
  * @method static void ibase_drop_db(resource $connection = null) { @throws Safe\IbaseException }
  * @method static void ibase_free_event_handler(resource $event) { @throws Safe\IbaseException }
@@ -237,18 +237,18 @@ namespace Nette;
  * @method static void ibase_maintain_db(resource $service_handle, string $db, int $action, int $argument = 0) { @throws Safe\IbaseException }
  * @method static void ibase_modify_user(resource $service_handle, string $user_name, string $password, string $first_name = null, string $middle_name = null, string $last_name = null) { @throws Safe\IbaseException }
  * @method static void ibase_name_result(resource $result, string $name) { @throws Safe\IbaseException }
- * @method static resource ibase_pconnect(string $database = null, string $username = null, string $password = null, string $charset = null, int $buffers = null, int $dialect = null, string $role = null, int $sync = null) { @throws Safe\IbaseException }
+ * @method static resource ibase_pconnect(string $database = null, ?string $username = null, ?string $password = null, ?string $charset = null, ?int $buffers = null, ?int $dialect = null, ?string $role = null, ?int $sync = null) { @throws Safe\IbaseException }
  * @method static mixed ibase_restore(resource $service_handle, string $source_file, string $dest_db, int $options = 0, bool $verbose = false) { @throws Safe\IbaseException }
  * @method static void ibase_rollback_ret(resource $link_or_trans_identifier = null) { @throws Safe\IbaseException }
  * @method static void ibase_rollback(resource $link_or_trans_identifier = null) { @throws Safe\IbaseException }
  * @method static resource ibase_service_attach(string $host, string $dba_username, string $dba_password) { @throws Safe\IbaseException }
  * @method static void ibase_service_detach(resource $service_handle) { @throws Safe\IbaseException }
- * @method static mixed db2_autocommit(resource $connection, int $value = null) { @throws Safe\IbmDb2Exception }
+ * @method static mixed db2_autocommit(resource $connection, ?int $value = null) { @throws Safe\IbmDb2Exception }
  * @method static void db2_bind_param(resource $stmt, int $parameter_number, string $variable_name, int $parameter_type = null, int $data_type = 0, int $precision = -1, int $scale = 0) { @throws Safe\IbmDb2Exception }
  * @method static object db2_client_info(resource $connection) { @throws Safe\IbmDb2Exception }
  * @method static void db2_close(resource $connection) { @throws Safe\IbmDb2Exception }
  * @method static void db2_commit(resource $connection) { @throws Safe\IbmDb2Exception }
- * @method static void db2_execute(resource $stmt, array $parameters = null) { @throws Safe\IbmDb2Exception }
+ * @method static void db2_execute(resource $stmt, ?array $parameters = null) { @throws Safe\IbmDb2Exception }
  * @method static void db2_free_result(resource $stmt) { @throws Safe\IbmDb2Exception }
  * @method static void db2_free_stmt(resource $stmt) { @throws Safe\IbmDb2Exception }
  * @method static string db2_get_option(resource $resource, string $option) { @throws Safe\IbmDb2Exception }
@@ -259,8 +259,8 @@ namespace Nette;
  * @method static mixed iconv_get_encoding(string $type = "all") { @throws Safe\IconvException }
  * @method static void iconv_set_encoding(string $type, string $charset) { @throws Safe\IconvException }
  * @method static string iconv(string $in_charset, string $out_charset, string $str) { @throws Safe\IconvException }
- * @method static void image2wbmp(resource $image, string $filename = null, int $foreground = null) { @throws Safe\ImageException }
- * @method static resource imageaffine(resource $image, array $affine, array $clip = null) { @throws Safe\ImageException }
+ * @method static void image2wbmp(resource $image, ?string $filename = null, ?int $foreground = null) { @throws Safe\ImageException }
+ * @method static resource imageaffine(resource $image, array $affine, ?array $clip = null) { @throws Safe\ImageException }
  * @method static array imageaffinematrixconcat(array $m1, array $m2) { @throws Safe\ImageException }
  * @method static array imageaffinematrixget(int $type, $options = null) { @throws Safe\ImageException }
  * @method static void imagealphablending(resource $image, bool $blendmode) { @throws Safe\ImageException }
@@ -339,28 +339,28 @@ namespace Nette;
  * @method static void imagetruecolortopalette(resource $image, bool $dither, int $ncolors) { @throws Safe\ImageException }
  * @method static array imagettfbbox(float $size, float $angle, string $fontfile, string $text) { @throws Safe\ImageException }
  * @method static array imagettftext(resource $image, float $size, float $angle, int $x, int $y, int $color, string $fontfile, string $text) { @throws Safe\ImageException }
- * @method static void imagewbmp(resource $image, $to = null, int $foreground = null) { @throws Safe\ImageException }
+ * @method static void imagewbmp(resource $image, $to = null, ?int $foreground = null) { @throws Safe\ImageException }
  * @method static void imagewebp(resource $image, $to = null, int $quality = 80) { @throws Safe\ImageException }
- * @method static void imagexbm(resource $image, string $filename = null, int $foreground = null) { @throws Safe\ImageException }
+ * @method static void imagexbm(resource $image, ?string $filename = null, ?int $foreground = null) { @throws Safe\ImageException }
  * @method static mixed iptcembed(string $iptcdata, string $jpeg_file_name, int $spool = 0) { @throws Safe\ImageException }
  * @method static array iptcparse(string $iptcblock) { @throws Safe\ImageException }
  * @method static void jpeg2wbmp(string $jpegname, string $wbmpname, int $dest_height, int $dest_width, int $threshold) { @throws Safe\ImageException }
  * @method static void png2wbmp(string $pngname, string $wbmpname, int $dest_height, int $dest_width, int $threshold) { @throws Safe\ImageException }
- * @method static void imap_append(resource $imap_stream, string $mailbox, string $message, string $options = null, string $internal_date = null) { @throws Safe\ImapException }
+ * @method static void imap_append(resource $imap_stream, string $mailbox, string $message, ?string $options = null, string $internal_date = null) { @throws Safe\ImapException }
  * @method static \stdClass imap_check(resource $imap_stream) { @throws Safe\ImapException }
  * @method static void imap_clearflag_full(resource $imap_stream, string $sequence, string $flag, int $options = 0) { @throws Safe\ImapException }
  * @method static void imap_close(resource $imap_stream, int $flag = 0) { @throws Safe\ImapException }
  * @method static void imap_createmailbox(resource $imap_stream, string $mailbox) { @throws Safe\ImapException }
  * @method static void imap_deletemailbox(resource $imap_stream, string $mailbox) { @throws Safe\ImapException }
  * @method static void imap_gc(resource $imap_stream, int $caches) { @throws Safe\ImapException }
- * @method static \stdClass imap_headerinfo(resource $imap_stream, int $msg_number, int $fromlength = 0, int $subjectlength = 0, string $defaulthost = null) { @throws Safe\ImapException }
+ * @method static \stdClass imap_headerinfo(resource $imap_stream, int $msg_number, int $fromlength = 0, int $subjectlength = 0, ?string $defaulthost = null) { @throws Safe\ImapException }
  * @method static void imap_mail_copy(resource $imap_stream, string $msglist, string $mailbox, int $options = 0) { @throws Safe\ImapException }
  * @method static void imap_mail_move(resource $imap_stream, string $msglist, string $mailbox, int $options = 0) { @throws Safe\ImapException }
- * @method static void imap_mail(string $to, string $subject, string $message, string $additional_headers = null, string $cc = null, string $bcc = null, string $rpath = null) { @throws Safe\ImapException }
+ * @method static void imap_mail(string $to, string $subject, string $message, string $additional_headers = null, ?string $cc = null, ?string $bcc = null, ?string $rpath = null) { @throws Safe\ImapException }
  * @method static \stdClass imap_mailboxmsginfo(resource $imap_stream) { @throws Safe\ImapException }
  * @method static string imap_mutf7_to_utf8(string $in) { @throws Safe\ImapException }
  * @method static int imap_num_msg(resource $imap_stream) { @throws Safe\ImapException }
- * @method static resource imap_open(string $mailbox, string $username, string $password, int $options = 0, int $n_retries = 0, array $params = null) { @throws Safe\ImapException }
+ * @method static resource imap_open(string $mailbox, string $username, string $password, int $options = 0, int $n_retries = 0, ?array $params = null) { @throws Safe\ImapException }
  * @method static void imap_renamemailbox(resource $imap_stream, string $old_mbox, string $new_mbox) { @throws Safe\ImapException }
  * @method static void imap_savebody(resource $imap_stream, $file, int $msg_number, string $part_number = "", int $options = 0) { @throws Safe\ImapException }
  * @method static void imap_set_quota(resource $imap_stream, string $quota_root, int $quota_limit) { @throws Safe\ImapException }
@@ -390,12 +390,12 @@ namespace Nette;
  * @method static void ingres_autocommit(resource $link) { @throws Safe\IngresiiException }
  * @method static void ingres_close(resource $link) { @throws Safe\IngresiiException }
  * @method static void ingres_commit(resource $link) { @throws Safe\IngresiiException }
- * @method static resource ingres_connect(string $database = null, string $username = null, string $password = null, array $options = null) { @throws Safe\IngresiiException }
- * @method static void ingres_execute(resource $result, array $params = null, string $types = null) { @throws Safe\IngresiiException }
+ * @method static resource ingres_connect(string $database = null, ?string $username = null, ?string $password = null, ?array $options = null) { @throws Safe\IngresiiException }
+ * @method static void ingres_execute(resource $result, ?array $params = null, ?string $types = null) { @throws Safe\IngresiiException }
  * @method static string ingres_field_name(resource $result, int $index) { @throws Safe\IngresiiException }
  * @method static string ingres_field_type(resource $result, int $index) { @throws Safe\IngresiiException }
  * @method static void ingres_free_result(resource $result) { @throws Safe\IngresiiException }
- * @method static resource ingres_pconnect(string $database = null, string $username = null, string $password = null, array $options = null) { @throws Safe\IngresiiException }
+ * @method static resource ingres_pconnect(string $database = null, ?string $username = null, ?string $password = null, ?array $options = null) { @throws Safe\IngresiiException }
  * @method static void ingres_result_seek(resource $result, int $position) { @throws Safe\IngresiiException }
  * @method static void ingres_rollback(resource $link) { @throws Safe\IngresiiException }
  * @method static void ingres_set_environment(resource $link, array $options) { @throws Safe\IngresiiException }
@@ -403,14 +403,14 @@ namespace Nette;
  * @method static void inotify_rm_watch(resource $inotify_instance, int $watch_descriptor) { @throws Safe\InotifyException }
  * @method static string json_encode($value, int $options = 0, int $depth = 512) { @throws Safe\JsonException }
  * @method static mixed json_decode(string $json, bool $assoc = false, int $depth = 512, int $options = 0) { @throws Safe\JsonException }
- * @method static resource ldap_add_ext(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_add(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static resource ldap_bind_ext(resource $link_identifier, string $bind_rdn = null, string $bind_password = null, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_bind(resource $link_identifier, string $bind_rdn = null, string $bind_password = null, array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_add_ext(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_add(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_bind_ext(resource $link_identifier, string $bind_rdn = null, string $bind_password = null, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_bind(resource $link_identifier, string $bind_rdn = null, string $bind_password = null, ?array $serverctrls = null) { @throws Safe\LdapException }
  * @method static void ldap_control_paged_result(resource $link, int $pagesize, bool $iscritical = false, string $cookie = "") { @throws Safe\LdapException }
  * @method static int ldap_count_entries(resource $link_identifier, resource $result_identifier) { @throws Safe\LdapException }
- * @method static resource ldap_delete_ext(resource $link_identifier, string $dn, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_delete(resource $link_identifier, string $dn, array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_delete_ext(resource $link_identifier, string $dn, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_delete(resource $link_identifier, string $dn, ?array $serverctrls = null) { @throws Safe\LdapException }
  * @method static string ldap_exop_whoami(resource $link) { @throws Safe\LdapException }
  * @method static array ldap_explode_dn(string $dn, int $with_attrib) { @throws Safe\LdapException }
  * @method static string ldap_first_attribute(resource $link_identifier, resource $result_entry_identifier) { @throws Safe\LdapException }
@@ -421,20 +421,20 @@ namespace Nette;
  * @method static array ldap_get_entries(resource $link_identifier, resource $result_identifier) { @throws Safe\LdapException }
  * @method static array ldap_get_values_len(resource $link_identifier, resource $result_entry_identifier, string $attribute) { @throws Safe\LdapException }
  * @method static array ldap_get_values(resource $link_identifier, resource $result_entry_identifier, string $attribute) { @throws Safe\LdapException }
- * @method static resource ldap_list(resource $link_identifier, string $base_dn, string $filter, array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static resource ldap_mod_add_ext(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_mod_add(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static resource ldap_mod_del_ext(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_mod_del(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static resource ldap_mod_replace_ext(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_mod_replace(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_modify_batch(resource $link_identifier, string $dn, array $entry, array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_list(resource $link_identifier, string $base_dn, string $filter, ?array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_mod_add_ext(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_mod_add(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_mod_del_ext(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_mod_del(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_mod_replace_ext(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_mod_replace(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_modify_batch(resource $link_identifier, string $dn, array $entry, ?array $serverctrls = null) { @throws Safe\LdapException }
  * @method static string ldap_next_attribute(resource $link_identifier, resource $result_entry_identifier) { @throws Safe\LdapException }
- * @method static resource ldap_read(resource $link_identifier, string $base_dn, string $filter, array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static resource ldap_rename_ext(resource $link_identifier, string $dn, string $newrdn, string $newparent, bool $deleteoldrdn, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_rename(resource $link_identifier, string $dn, string $newrdn, string $newparent, bool $deleteoldrdn, array $serverctrls = null) { @throws Safe\LdapException }
- * @method static void ldap_sasl_bind(resource $link, string $binddn = null, string $password = null, string $sasl_mech = null, string $sasl_realm = null, string $sasl_authc_id = null, string $sasl_authz_id = null, string $props = null) { @throws Safe\LdapException }
- * @method static resource ldap_search($link_identifier, string $base_dn, string $filter, array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_read(resource $link_identifier, string $base_dn, string $filter, ?array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static resource ldap_rename_ext(resource $link_identifier, string $dn, string $newrdn, string $newparent, bool $deleteoldrdn, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_rename(resource $link_identifier, string $dn, string $newrdn, string $newparent, bool $deleteoldrdn, ?array $serverctrls = null) { @throws Safe\LdapException }
+ * @method static void ldap_sasl_bind(resource $link, ?string $binddn = null, ?string $password = null, string $sasl_mech = null, string $sasl_realm = null, string $sasl_authc_id = null, string $sasl_authz_id = null, ?string $props = null) { @throws Safe\LdapException }
+ * @method static resource ldap_search($link_identifier, string $base_dn, string $filter, ?array $attributes = null, int $attrsonly = 0, int $sizelimit = -1, int $timelimit = -1, int $deref = LDAP_DEREF_NEVER, ?array $serverctrls = null) { @throws Safe\LdapException }
  * @method static void ldap_set_option(resource $link_identifier, int $option, $newval) { @throws Safe\LdapException }
  * @method static void ldap_unbind(resource $link_identifier) { @throws Safe\LdapException }
  * @method static void event_add(resource $event, int $timeout = -1) { @throws Safe\LibeventException }
@@ -461,24 +461,24 @@ namespace Nette;
  * @method static string lzf_compress(string $data) { @throws Safe\LzfException }
  * @method static string lzf_decompress(string $data) { @throws Safe\LzfException }
  * @method static void mail(string $to, string $subject, string $message, string $additional_headers = null, string $additional_parameters = null) { @throws Safe\MailException }
- * @method static string mailparse_msg_extract_part_file(resource $mimemail, $filename, callable $callbackfunc = null) { @throws Safe\MailparseException }
+ * @method static string mailparse_msg_extract_part_file(resource $mimemail, $filename, ?callable $callbackfunc = null) { @throws Safe\MailparseException }
  * @method static void mailparse_msg_free(resource $mimemail) { @throws Safe\MailparseException }
  * @method static resource mailparse_msg_parse_file(string $filename) { @throws Safe\MailparseException }
  * @method static void mailparse_msg_parse(resource $mimemail, string $data) { @throws Safe\MailparseException }
  * @method static void mailparse_stream_encode(resource $sourcefp, resource $destfp, string $encoding) { @throws Safe\MailparseException }
- * @method static string mb_chr(int $cp, string $encoding = null) { @throws Safe\MbstringException }
+ * @method static string mb_chr(int $cp, ?string $encoding = null) { @throws Safe\MbstringException }
  * @method static mixed mb_detect_order($encoding_list = null) { @throws Safe\MbstringException }
  * @method static array mb_encoding_aliases(string $encoding) { @throws Safe\MbstringException }
  * @method static string mb_ereg_replace_callback(string $pattern, callable $callback, string $string, string $option = "msr") { @throws Safe\MbstringException }
  * @method static string mb_ereg_replace(string $pattern, string $replacement, string $string, string $option = "msr") { @throws Safe\MbstringException }
  * @method static array mb_ereg_search_getregs() { @throws Safe\MbstringException }
- * @method static void mb_ereg_search_init(string $string, string $pattern = null, string $option = "msr") { @throws Safe\MbstringException }
+ * @method static void mb_ereg_search_init(string $string, ?string $pattern = null, string $option = "msr") { @throws Safe\MbstringException }
  * @method static array mb_ereg_search_regs(string $pattern = null, string $option = "ms") { @throws Safe\MbstringException }
  * @method static void mb_ereg_search_setpos(int $position) { @throws Safe\MbstringException }
  * @method static string mb_eregi_replace(string $pattern, string $replace, string $string, string $option = "msri") { @throws Safe\MbstringException }
  * @method static mixed mb_http_output(string $encoding = null) { @throws Safe\MbstringException }
  * @method static mixed mb_internal_encoding(string $encoding = null) { @throws Safe\MbstringException }
- * @method static int mb_ord(string $str, string $encoding = null) { @throws Safe\MbstringException }
+ * @method static int mb_ord(string $str, ?string $encoding = null) { @throws Safe\MbstringException }
  * @method static mixed mb_regex_encoding(string $encoding = null) { @throws Safe\MbstringException }
  * @method static void mb_send_mail(string $to, string $subject, string $message, string $additional_headers = null, string $additional_parameter = null) { @throws Safe\MbstringException }
  * @method static mixed mb_substitute_character($substchar = null) { @throws Safe\MbstringException }
@@ -487,7 +487,7 @@ namespace Nette;
  * @method static mixed highlight_string(string $str, bool $return = false) { @throws Safe\MiscException }
  * @method static string sapi_windows_cp_conv($in_codepage, $out_codepage, string $subject) { @throws Safe\MiscException }
  * @method static void sapi_windows_cp_set(int $cp) { @throws Safe\MiscException }
- * @method static void sapi_windows_vt100_support(resource $stream, bool $enable = null) { @throws Safe\MiscException }
+ * @method static void sapi_windows_vt100_support(resource $stream, ?bool $enable = null) { @throws Safe\MiscException }
  * @method static int sleep(int $seconds) { @throws Safe\MiscException }
  * @method static mixed time_nanosleep(int $seconds, int $nanoseconds) { @throws Safe\MiscException }
  * @method static void time_sleep_until(float $timestamp) { @throws Safe\MiscException }
@@ -508,7 +508,7 @@ namespace Nette;
  * @method static resource msql_query(string $query, resource $link_identifier = null) { @throws Safe\MsqlException }
  * @method static void msql_select_db(string $database_name, resource $link_identifier = null) { @throws Safe\MsqlException }
  * @method static void mssql_close(resource $link_identifier = null) { @throws Safe\MssqlException }
- * @method static resource mssql_connect(string $servername = null, string $username = null, string $password = null, bool $new_link = false) { @throws Safe\MssqlException }
+ * @method static resource mssql_connect(string $servername = null, ?string $username = null, ?string $password = null, bool $new_link = false) { @throws Safe\MssqlException }
  * @method static void mssql_data_seek(resource $result_identifier, int $row_number) { @throws Safe\MssqlException }
  * @method static int mssql_field_length(resource $result, int $offset = -1) { @throws Safe\MssqlException }
  * @method static string mssql_field_name(resource $result, int $offset = -1) { @throws Safe\MssqlException }
@@ -517,11 +517,11 @@ namespace Nette;
  * @method static void mssql_free_result(resource $result) { @throws Safe\MssqlException }
  * @method static void mssql_free_statement(resource $stmt) { @throws Safe\MssqlException }
  * @method static resource mssql_init(string $sp_name, resource $link_identifier = null) { @throws Safe\MssqlException }
- * @method static resource mssql_pconnect(string $servername = null, string $username = null, string $password = null, bool $new_link = false) { @throws Safe\MssqlException }
+ * @method static resource mssql_pconnect(string $servername = null, ?string $username = null, ?string $password = null, bool $new_link = false) { @throws Safe\MssqlException }
  * @method static mixed mssql_query(string $query, resource $link_identifier = null, int $batch_size = 0) { @throws Safe\MssqlException }
  * @method static void mssql_select_db(string $database_name, resource $link_identifier = null) { @throws Safe\MssqlException }
  * @method static void mysql_close(resource $link_identifier = null) { @throws Safe\MysqlException }
- * @method static resource mysql_connect(string $server = null, string $username = null, string $password = null, bool $new_link = false, int $client_flags = 0) { @throws Safe\MysqlException }
+ * @method static resource mysql_connect(string $server = null, ?string $username = null, ?string $password = null, bool $new_link = false, int $client_flags = 0) { @throws Safe\MysqlException }
  * @method static void mysql_create_db(string $database_name, resource $link_identifier = null) { @throws Safe\MysqlException }
  * @method static void mysql_data_seek(resource $result, int $row_number) { @throws Safe\MysqlException }
  * @method static string mysql_db_name(resource $result, int $row, $field = null) { @throws Safe\MysqlException }
@@ -557,7 +557,7 @@ namespace Nette;
  * @method static array mysqlnd_ms_fabric_select_global($connection, $table_name) { @throws Safe\MysqlndMsException }
  * @method static array mysqlnd_ms_fabric_select_shard($connection, $table_name, $shard_key) { @throws Safe\MysqlndMsException }
  * @method static array mysqlnd_ms_get_last_used_connection($connection) { @throws Safe\MysqlndMsException }
- * @method static int mysqlnd_ms_xa_gc($connection, string $gtrid = null, bool $ignore_max_retries = null) { @throws Safe\MysqlndMsException }
+ * @method static int mysqlnd_ms_xa_gc($connection, ?string $gtrid = null, bool $ignore_max_retries = null) { @throws Safe\MysqlndMsException }
  * @method static void mysqlnd_qc_clear_cache() { @throws Safe\MysqlndQcException }
  * @method static mixed mysqlnd_qc_set_is_select(string $callback) { @throws Safe\MysqlndQcException }
  * @method static void mysqlnd_qc_set_storage_handler(string $handler) { @throws Safe\MysqlndQcException }
@@ -583,7 +583,7 @@ namespace Nette;
  * @method static mixed oci_field_type(resource $statement, $field) { @throws Safe\Oci8Exception }
  * @method static void oci_free_descriptor(resource $descriptor) { @throws Safe\Oci8Exception }
  * @method static void oci_free_statement(resource $statement) { @throws Safe\Oci8Exception }
- * @method static mixed oci_new_collection(resource $connection, string $tdo, string $schema = null) { @throws Safe\Oci8Exception }
+ * @method static mixed oci_new_collection(resource $connection, string $tdo, ?string $schema = null) { @throws Safe\Oci8Exception }
  * @method static resource oci_new_connect(string $username, string $password, string $connection_string = null, string $character_set = null, int $session_mode = null) { @throws Safe\Oci8Exception }
  * @method static resource oci_new_cursor(resource $connection) { @throws Safe\Oci8Exception }
  * @method static mixed oci_new_descriptor(resource $connection, int $type = OCI_DTYPE_LOB) { @throws Safe\Oci8Exception }
@@ -609,16 +609,16 @@ namespace Nette;
  * @method static int openssl_cipher_iv_length(string $method) { @throws Safe\OpensslException }
  * @method static void openssl_csr_export_to_file($csr, string $outfilename, bool $notext = true) { @throws Safe\OpensslException }
  * @method static array openssl_csr_get_subject($csr, bool $use_shortnames = true) { @throws Safe\OpensslException }
- * @method static resource openssl_csr_sign($csr, $cacert, $priv_key, int $days, array $configargs = null, int $serial = 0) { @throws Safe\OpensslException }
+ * @method static resource openssl_csr_sign($csr, $cacert, $priv_key, int $days, ?array $configargs = null, int $serial = 0) { @throws Safe\OpensslException }
  * @method static string openssl_decrypt(string $data, string $method, string $key, int $options = 0, string $iv = "", string $tag = "", string $aad = "") { @throws Safe\OpensslException }
  * @method static string openssl_dh_compute_key(string $pub_key, resource $dh_key) { @throws Safe\OpensslException }
  * @method static string openssl_digest(string $data, string $method, bool $raw_output = false) { @throws Safe\OpensslException }
  * @method static string openssl_pbkdf2(string $password, string $salt, int $key_length, int $iterations, string $digest_algorithm = "sha1") { @throws Safe\OpensslException }
- * @method static void openssl_pkcs12_export_to_file($x509, string $filename, $priv_key, string $pass, array $args = null) { @throws Safe\OpensslException }
+ * @method static void openssl_pkcs12_export_to_file($x509, string $filename, $priv_key, string $pass, ?array $args = null) { @throws Safe\OpensslException }
  * @method static void openssl_pkcs7_decrypt(string $infilename, string $outfilename, $recipcert, $recipkey = null) { @throws Safe\OpensslException }
  * @method static void openssl_pkcs7_encrypt(string $infile, string $outfile, $recipcerts, array $headers, int $flags = 0, int $cipherid = OPENSSL_CIPHER_RC2_40) { @throws Safe\OpensslException }
- * @method static void openssl_pkcs7_sign(string $infilename, string $outfilename, $signcert, $privkey, array $headers, int $flags = PKCS7_DETACHED, string $extracerts = null) { @throws Safe\OpensslException }
- * @method static void openssl_pkey_export_to_file($key, string $outfilename, string $passphrase = null, array $configargs = null) { @throws Safe\OpensslException }
+ * @method static void openssl_pkcs7_sign(string $infilename, string $outfilename, $signcert, $privkey, array $headers, int $flags = PKCS7_DETACHED, ?string $extracerts = null) { @throws Safe\OpensslException }
+ * @method static void openssl_pkey_export_to_file($key, string $outfilename, ?string $passphrase = null, ?array $configargs = null) { @throws Safe\OpensslException }
  * @method static resource openssl_pkey_get_private(string $key, string $passphrase = "") { @throws Safe\OpensslException }
  * @method static resource openssl_pkey_get_public($certificate) { @throws Safe\OpensslException }
  * @method static resource openssl_pkey_new(array $configargs = null) { @throws Safe\OpensslException }
@@ -629,10 +629,10 @@ namespace Nette;
  * @method static void ob_end_flush() { @throws Safe\OutcontrolException }
  * @method static void output_add_rewrite_var(string $name, string $value) { @throws Safe\OutcontrolException }
  * @method static void output_reset_rewrite_vars() { @throws Safe\OutcontrolException }
- * @method static string password_hash(string $password, int $algo, array $options = null) { @throws Safe\PasswordException }
- * @method static void pcntl_exec(string $path, array $args = null, array $envs = null) { @throws Safe\PcntlException }
+ * @method static string password_hash(string $password, int $algo, ?array $options = null) { @throws Safe\PasswordException }
+ * @method static void pcntl_exec(string $path, ?array $args = null, ?array $envs = null) { @throws Safe\PcntlException }
  * @method static int pcntl_getpriority(int $pid = null, int $process_identifier = PRIO_PROCESS) { @throws Safe\PcntlException }
- * @method static void pcntl_setpriority(int $priority, int $pid = null, int $process_identifier = PRIO_PROCESS) { @throws Safe\PcntlException }
+ * @method static void pcntl_setpriority(int $priority, ?int $pid = null, int $process_identifier = PRIO_PROCESS) { @throws Safe\PcntlException }
  * @method static void pcntl_signal_dispatch() { @throws Safe\PcntlException }
  * @method static string pcntl_strerror(int $errno) { @throws Safe\PcntlException }
  * @method static array preg_grep(string $pattern, array $input, int $flags = 0) { @throws Safe\PcreException }
@@ -715,12 +715,12 @@ namespace Nette;
  * @method static resource pg_connect(string $connection_string, int $connect_type = null) { @throws Safe\PgsqlException }
  * @method static void pg_connection_reset(resource $connection) { @throws Safe\PgsqlException }
  * @method static array pg_convert(resource $connection, string $table_name, array $assoc_array, int $options = 0) { @throws Safe\PgsqlException }
- * @method static void pg_copy_from(resource $connection, string $table_name, array $rows, string $delimiter = null, string $null_as = null) { @throws Safe\PgsqlException }
- * @method static array pg_copy_to(resource $connection, string $table_name, string $delimiter = null, string $null_as = null) { @throws Safe\PgsqlException }
+ * @method static void pg_copy_from(resource $connection, string $table_name, array $rows, ?string $delimiter = null, string $null_as = null) { @throws Safe\PgsqlException }
+ * @method static array pg_copy_to(resource $connection, string $table_name, ?string $delimiter = null, string $null_as = null) { @throws Safe\PgsqlException }
  * @method static string pg_dbname(resource $connection = null) { @throws Safe\PgsqlException }
  * @method static mixed pg_delete(resource $connection, string $table_name, array $assoc_array, int $options = PGSQL_DML_EXEC) { @throws Safe\PgsqlException }
  * @method static void pg_end_copy(resource $connection = null) { @throws Safe\PgsqlException }
- * @method static resource pg_execute(resource $connection = null, string $stmtname = null, array $params = null) { @throws Safe\PgsqlException }
+ * @method static resource pg_execute(resource $connection = null, ?string $stmtname = null, ?array $params = null) { @throws Safe\PgsqlException }
  * @method static string pg_field_name(resource $result, int $field_number) { @throws Safe\PgsqlException }
  * @method static mixed pg_field_table(resource $result, int $field_number, bool $oid_only = false) { @throws Safe\PgsqlException }
  * @method static string pg_field_type(resource $result, int $field_number) { @throws Safe\PgsqlException }
@@ -732,25 +732,25 @@ namespace Nette;
  * @method static string pg_last_notice(resource $connection, int $option = PGSQL_NOTICE_LAST) { @throws Safe\PgsqlException }
  * @method static string pg_last_oid(resource $result) { @throws Safe\PgsqlException }
  * @method static void pg_lo_close(resource $large_object) { @throws Safe\PgsqlException }
- * @method static void pg_lo_export(resource $connection = null, int $oid = null, string $pathname = null) { @throws Safe\PgsqlException }
- * @method static int pg_lo_import(resource $connection = null, string $pathname = null, $object_id = null) { @throws Safe\PgsqlException }
+ * @method static void pg_lo_export(resource $connection = null, ?int $oid = null, ?string $pathname = null) { @throws Safe\PgsqlException }
+ * @method static int pg_lo_import(resource $connection = null, ?string $pathname = null, $object_id = null) { @throws Safe\PgsqlException }
  * @method static resource pg_lo_open(resource $connection, int $oid, string $mode) { @throws Safe\PgsqlException }
  * @method static int pg_lo_read_all(resource $large_object) { @throws Safe\PgsqlException }
  * @method static string pg_lo_read(resource $large_object, int $len = 8192) { @throws Safe\PgsqlException }
  * @method static void pg_lo_seek(resource $large_object, int $offset, int $whence = PGSQL_SEEK_CUR) { @throws Safe\PgsqlException }
  * @method static void pg_lo_truncate(resource $large_object, int $size) { @throws Safe\PgsqlException }
  * @method static void pg_lo_unlink(resource $connection, int $oid) { @throws Safe\PgsqlException }
- * @method static int pg_lo_write(resource $large_object, string $data, int $len = null) { @throws Safe\PgsqlException }
+ * @method static int pg_lo_write(resource $large_object, string $data, ?int $len = null) { @throws Safe\PgsqlException }
  * @method static array pg_meta_data(resource $connection, string $table_name, bool $extended = false) { @throws Safe\PgsqlException }
  * @method static string pg_options(resource $connection = null) { @throws Safe\PgsqlException }
  * @method static string pg_parameter_status(resource $connection = null, string $param_name = null) { @throws Safe\PgsqlException }
  * @method static resource pg_pconnect(string $connection_string, int $connect_type = null) { @throws Safe\PgsqlException }
  * @method static void pg_ping(resource $connection = null) { @throws Safe\PgsqlException }
  * @method static int pg_port(resource $connection = null) { @throws Safe\PgsqlException }
- * @method static resource pg_prepare(resource $connection = null, string $stmtname = null, string $query = null) { @throws Safe\PgsqlException }
- * @method static void pg_put_line(resource $connection = null, string $data = null) { @throws Safe\PgsqlException }
- * @method static resource pg_query_params(resource $connection = null, string $query = null, array $params = null) { @throws Safe\PgsqlException }
- * @method static resource pg_query(resource $connection = null, string $query = null) { @throws Safe\PgsqlException }
+ * @method static resource pg_prepare(resource $connection = null, ?string $stmtname = null, ?string $query = null) { @throws Safe\PgsqlException }
+ * @method static void pg_put_line(resource $connection = null, ?string $data = null) { @throws Safe\PgsqlException }
+ * @method static resource pg_query_params(resource $connection = null, ?string $query = null, ?array $params = null) { @throws Safe\PgsqlException }
+ * @method static resource pg_query(resource $connection = null, ?string $query = null) { @throws Safe\PgsqlException }
  * @method static ?string pg_result_error_field(resource $result, int $fieldcode) { @throws Safe\PgsqlException }
  * @method static void pg_result_seek(resource $result, int $offset) { @throws Safe\PgsqlException }
  * @method static mixed pg_select(resource $connection, string $table_name, array $assoc_array, int $options = PGSQL_DML_EXEC, int $result_type = PGSQL_ASSOC) { @throws Safe\PgsqlException }
@@ -759,7 +759,7 @@ namespace Nette;
  * @method static void pg_send_query_params(resource $connection, string $query, array $params) { @throws Safe\PgsqlException }
  * @method static void pg_send_query(resource $connection, string $query) { @throws Safe\PgsqlException }
  * @method static resource pg_socket(resource $connection) { @throws Safe\PgsqlException }
- * @method static void pg_trace(string $pathname, string $mode = "w", resource $connection = null) { @throws Safe\PgsqlException }
+ * @method static void pg_trace(string $pathname, string $mode = "w", ?resource $connection = null) { @throws Safe\PgsqlException }
  * @method static string pg_tty(resource $connection = null) { @throws Safe\PgsqlException }
  * @method static mixed pg_update(resource $connection, string $table_name, array $data, array $condition, int $options = PGSQL_DML_EXEC) { @throws Safe\PgsqlException }
  * @method static array pg_version(resource $connection = null) { @throws Safe\PgsqlException }
@@ -800,13 +800,13 @@ namespace Nette;
  * @method static void ps_end_template(resource $psdoc) { @throws Safe\PsException }
  * @method static void ps_fill_stroke(resource $psdoc) { @throws Safe\PsException }
  * @method static void ps_fill(resource $psdoc) { @throws Safe\PsException }
- * @method static string ps_get_parameter(resource $psdoc, string $name, float $modifier = null) { @throws Safe\PsException }
+ * @method static string ps_get_parameter(resource $psdoc, string $name, ?float $modifier = null) { @throws Safe\PsException }
  * @method static array ps_hyphenate(resource $psdoc, string $text) { @throws Safe\PsException }
  * @method static void ps_include_file(resource $psdoc, string $file) { @throws Safe\PsException }
  * @method static void ps_lineto(resource $psdoc, float $x, float $y) { @throws Safe\PsException }
  * @method static void ps_moveto(resource $psdoc, float $x, float $y) { @throws Safe\PsException }
  * @method static resource ps_new() { @throws Safe\PsException }
- * @method static void ps_open_file(resource $psdoc, string $filename = null) { @throws Safe\PsException }
+ * @method static void ps_open_file(resource $psdoc, ?string $filename = null) { @throws Safe\PsException }
  * @method static void ps_place_image(resource $psdoc, int $imageid, float $x, float $y, float $scale) { @throws Safe\PsException }
  * @method static void ps_rect(resource $psdoc, float $x, float $y, float $width, float $height) { @throws Safe\PsException }
  * @method static void ps_restore(resource $psdoc) { @throws Safe\PsException }
@@ -844,7 +844,7 @@ namespace Nette;
  * @method static void pspell_add_to_personal(int $dictionary_link, string $word) { @throws Safe\PspellException }
  * @method static void pspell_add_to_session(int $dictionary_link, string $word) { @throws Safe\PspellException }
  * @method static void pspell_clear_session(int $dictionary_link) { @throws Safe\PspellException }
- * @method static int pspell_config_create(string $language, string $spelling = null, string $jargon = null, string $encoding = null) { @throws Safe\PspellException }
+ * @method static int pspell_config_create(string $language, ?string $spelling = null, ?string $jargon = null, ?string $encoding = null) { @throws Safe\PspellException }
  * @method static void pspell_config_data_dir(int $conf, string $directory) { @throws Safe\PspellException }
  * @method static void pspell_config_dict_dir(int $conf, string $directory) { @throws Safe\PspellException }
  * @method static void pspell_config_ignore(int $dictionary_link, int $n) { @throws Safe\PspellException }
@@ -854,7 +854,7 @@ namespace Nette;
  * @method static void pspell_config_runtogether(int $dictionary_link, bool $flag) { @throws Safe\PspellException }
  * @method static void pspell_config_save_repl(int $dictionary_link, bool $flag) { @throws Safe\PspellException }
  * @method static int pspell_new_config(int $config) { @throws Safe\PspellException }
- * @method static int pspell_new(string $language, string $spelling = null, string $jargon = null, string $encoding = null, int $mode = 0) { @throws Safe\PspellException }
+ * @method static int pspell_new(string $language, ?string $spelling = null, ?string $jargon = null, ?string $encoding = null, int $mode = 0) { @throws Safe\PspellException }
  * @method static void pspell_save_wordlist(int $dictionary_link) { @throws Safe\PspellException }
  * @method static void pspell_store_replacement(int $dictionary_link, string $misspelled, string $correct) { @throws Safe\PspellException }
  * @method static void readline_add_history(string $line) { @throws Safe\ReadlineException }
@@ -864,7 +864,7 @@ namespace Nette;
  * @method static void readline_read_history(string $filename = null) { @throws Safe\ReadlineException }
  * @method static void readline_write_history(string $filename = null) { @throws Safe\ReadlineException }
  * @method static void rrd_create(string $filename, array $options) { @throws Safe\RrdException }
- * @method static void rrd_restore(string $xml_file, string $rrd_file, array $options = null) { @throws Safe\RrdException }
+ * @method static void rrd_restore(string $xml_file, string $rrd_file, ?array $options = null) { @throws Safe\RrdException }
  * @method static void rrd_tune(string $filename, array $options) { @throws Safe\RrdException }
  * @method static void rrd_update(string $filename, array $options) { @throws Safe\RrdException }
  * @method static void msg_queue_exists(int $key) { @throws Safe\SemException }
@@ -915,7 +915,7 @@ namespace Nette;
  * @method static resource socket_wsaprotocol_info_import(string $info_id) { @throws Safe\SocketsException }
  * @method static void socket_wsaprotocol_info_release(string $info_id) { @throws Safe\SocketsException }
  * @method static string sodium_crypto_pwhash_str(string $password, int $opslimit, int $memlimit) { @throws Safe\SodiumException }
- * @method static string sodium_crypto_pwhash(int $length, string $password, string $salt, int $opslimit, int $memlimit, int $alg = null) { @throws Safe\SodiumException }
+ * @method static string sodium_crypto_pwhash(int $length, string $password, string $salt, int $opslimit, int $memlimit, ?int $alg = null) { @throws Safe\SodiumException }
  * @method static string solr_get_version() { @throws Safe\SolrException }
  * @method static array class_implements($class, bool $autoload = true) { @throws Safe\SplException }
  * @method static array class_parents($class, bool $autoload = true) { @throws Safe\SplException }
@@ -929,26 +929,26 @@ namespace Nette;
  * @method static void sqlsrv_commit(resource $conn) { @throws Safe\SqlsrvException }
  * @method static void sqlsrv_configure(string $setting, $value) { @throws Safe\SqlsrvException }
  * @method static void sqlsrv_execute(resource $stmt) { @throws Safe\SqlsrvException }
- * @method static ?bool sqlsrv_fetch(resource $stmt, int $row = null, int $offset = null) { @throws Safe\SqlsrvException }
+ * @method static ?bool sqlsrv_fetch(resource $stmt, ?int $row = null, ?int $offset = null) { @throws Safe\SqlsrvException }
  * @method static void sqlsrv_free_stmt(resource $stmt) { @throws Safe\SqlsrvException }
- * @method static mixed sqlsrv_get_field(resource $stmt, int $fieldIndex, int $getAsType = null) { @throws Safe\SqlsrvException }
+ * @method static mixed sqlsrv_get_field(resource $stmt, int $fieldIndex, ?int $getAsType = null) { @throws Safe\SqlsrvException }
  * @method static ?bool sqlsrv_next_result(resource $stmt) { @throws Safe\SqlsrvException }
  * @method static int sqlsrv_num_fields(resource $stmt) { @throws Safe\SqlsrvException }
  * @method static int sqlsrv_num_rows(resource $stmt) { @throws Safe\SqlsrvException }
- * @method static resource sqlsrv_prepare(resource $conn, string $sql, array $params = null, array $options = null) { @throws Safe\SqlsrvException }
- * @method static resource sqlsrv_query(resource $conn, string $sql, array $params = null, array $options = null) { @throws Safe\SqlsrvException }
+ * @method static resource sqlsrv_prepare(resource $conn, string $sql, ?array $params = null, ?array $options = null) { @throws Safe\SqlsrvException }
+ * @method static resource sqlsrv_query(resource $conn, string $sql, ?array $params = null, ?array $options = null) { @throws Safe\SqlsrvException }
  * @method static void sqlsrv_rollback(resource $conn) { @throws Safe\SqlsrvException }
  * @method static int ssdeep_fuzzy_compare(string $signature1, string $signature2) { @throws Safe\SsdeepException }
  * @method static string ssdeep_fuzzy_hash_filename(string $file_name) { @throws Safe\SsdeepException }
  * @method static string ssdeep_fuzzy_hash(string $to_hash) { @throws Safe\SsdeepException }
  * @method static void ssh2_auth_agent(resource $session, string $username) { @throws Safe\Ssh2Exception }
- * @method static void ssh2_auth_hostbased_file(resource $session, string $username, string $hostname, string $pubkeyfile, string $privkeyfile, string $passphrase = null, string $local_username = null) { @throws Safe\Ssh2Exception }
+ * @method static void ssh2_auth_hostbased_file(resource $session, string $username, string $hostname, string $pubkeyfile, string $privkeyfile, ?string $passphrase = null, string $local_username = null) { @throws Safe\Ssh2Exception }
  * @method static void ssh2_auth_password(resource $session, string $username, string $password) { @throws Safe\Ssh2Exception }
- * @method static void ssh2_auth_pubkey_file(resource $session, string $username, string $pubkeyfile, string $privkeyfile, string $passphrase = null) { @throws Safe\Ssh2Exception }
- * @method static resource ssh2_connect(string $host, int $port = 22, array $methods = null, array $callbacks = null) { @throws Safe\Ssh2Exception }
+ * @method static void ssh2_auth_pubkey_file(resource $session, string $username, string $pubkeyfile, string $privkeyfile, ?string $passphrase = null) { @throws Safe\Ssh2Exception }
+ * @method static resource ssh2_connect(string $host, int $port = 22, ?array $methods = null, ?array $callbacks = null) { @throws Safe\Ssh2Exception }
  * @method static void ssh2_disconnect(resource $session) { @throws Safe\Ssh2Exception }
- * @method static resource ssh2_exec(resource $session, string $command, string $pty = null, array $env = null, int $width = 80, int $height = 25, int $width_height_type = SSH2_TERM_UNIT_CHARS) { @throws Safe\Ssh2Exception }
- * @method static void ssh2_publickey_add(resource $pkey, string $algoname, string $blob, bool $overwrite = false, array $attributes = null) { @throws Safe\Ssh2Exception }
+ * @method static resource ssh2_exec(resource $session, string $command, ?string $pty = null, ?array $env = null, int $width = 80, int $height = 25, int $width_height_type = SSH2_TERM_UNIT_CHARS) { @throws Safe\Ssh2Exception }
+ * @method static void ssh2_publickey_add(resource $pkey, string $algoname, string $blob, bool $overwrite = false, ?array $attributes = null) { @throws Safe\Ssh2Exception }
  * @method static resource ssh2_publickey_init(resource $session) { @throws Safe\Ssh2Exception }
  * @method static void ssh2_publickey_remove(resource $pkey, string $algoname, string $blob) { @throws Safe\Ssh2Exception }
  * @method static void ssh2_scp_recv(resource $session, string $remote_file, string $local_file) { @throws Safe\Ssh2Exception }
@@ -990,20 +990,20 @@ namespace Nette;
  * @method static string metaphone(string $str, int $phonemes = 0) { @throws Safe\StringsException }
  * @method static string sha1_file(string $filename, bool $raw_output = false) { @throws Safe\StringsException }
  * @method static string sprintf(string $format,  ...$params) { @throws Safe\StringsException }
- * @method static string substr(string $string, int $start, int $length = null) { @throws Safe\StringsException }
+ * @method static string substr(string $string, int $start, ?int $length = null) { @throws Safe\StringsException }
  * @method static string vsprintf(string $format, array $args) { @throws Safe\StringsException }
- * @method static void swoole_async_write(string $filename, string $content, int $offset = null, callable $callback = null) { @throws Safe\SwooleException }
- * @method static void swoole_async_writefile(string $filename, string $content, callable $callback = null, int $flags = 0) { @throws Safe\SwooleException }
+ * @method static void swoole_async_write(string $filename, string $content, ?int $offset = null, ?callable $callback = null) { @throws Safe\SwooleException }
+ * @method static void swoole_async_writefile(string $filename, string $content, ?callable $callback = null, int $flags = 0) { @throws Safe\SwooleException }
  * @method static void swoole_event_defer(callable $callback) { @throws Safe\SwooleException }
  * @method static void swoole_event_del(int $fd) { @throws Safe\SwooleException }
  * @method static void swoole_event_write(int $fd, string $data) { @throws Safe\SwooleException }
  * @method static mixed odbc_autocommit(resource $connection_id, bool $OnOff = false) { @throws Safe\UodbcException }
  * @method static void odbc_binmode(int $result_id, int $mode) { @throws Safe\UodbcException }
  * @method static resource odbc_columnprivileges(resource $connection_id, string $qualifier, string $owner, string $table_name, string $column_name) { @throws Safe\UodbcException }
- * @method static resource odbc_columns(resource $connection_id, string $qualifier = null, string $schema = null, string $table_name = null, string $column_name = null) { @throws Safe\UodbcException }
+ * @method static resource odbc_columns(resource $connection_id, ?string $qualifier = null, ?string $schema = null, string $table_name = null, string $column_name = null) { @throws Safe\UodbcException }
  * @method static void odbc_commit(resource $connection_id) { @throws Safe\UodbcException }
  * @method static array odbc_data_source(resource $connection_id, int $fetch_type) { @throws Safe\UodbcException }
- * @method static resource odbc_exec(resource $connection_id, string $query_string, int $flags = null) { @throws Safe\UodbcException }
+ * @method static resource odbc_exec(resource $connection_id, string $query_string, ?int $flags = null) { @throws Safe\UodbcException }
  * @method static void odbc_execute(resource $result_id, array $parameters_array = null) { @throws Safe\UodbcException }
  * @method static int odbc_field_len(resource $result_id, int $field_number) { @throws Safe\UodbcException }
  * @method static string odbc_field_name(resource $result_id, int $field_number) { @throws Safe\UodbcException }
@@ -1015,18 +1015,18 @@ namespace Nette;
  * @method static void odbc_longreadlen(resource $result_id, int $length) { @throws Safe\UodbcException }
  * @method static resource odbc_prepare(resource $connection_id, string $query_string) { @throws Safe\UodbcException }
  * @method static resource odbc_primarykeys(resource $connection_id, string $qualifier, string $owner, string $table) { @throws Safe\UodbcException }
- * @method static int odbc_result_all(resource $result_id, string $format = null) { @throws Safe\UodbcException }
+ * @method static int odbc_result_all(resource $result_id, ?string $format = null) { @throws Safe\UodbcException }
  * @method static mixed odbc_result(resource $result_id, $field) { @throws Safe\UodbcException }
  * @method static void odbc_rollback(resource $connection_id) { @throws Safe\UodbcException }
  * @method static void odbc_setoption(resource $id, int $function, int $option, int $param) { @throws Safe\UodbcException }
  * @method static resource odbc_specialcolumns(resource $connection_id, int $type, string $qualifier, string $table, int $scope, int $nullable) { @throws Safe\UodbcException }
  * @method static resource odbc_statistics(resource $connection_id, string $qualifier, string $owner, string $table_name, int $unique, int $accuracy) { @throws Safe\UodbcException }
  * @method static resource odbc_tableprivileges(resource $connection_id, string $qualifier, string $owner, string $name) { @throws Safe\UodbcException }
- * @method static resource odbc_tables(resource $connection_id, string $qualifier = null, string $owner = null, string $name = null, string $types = null) { @throws Safe\UodbcException }
+ * @method static resource odbc_tables(resource $connection_id, ?string $qualifier = null, ?string $owner = null, ?string $name = null, ?string $types = null) { @throws Safe\UodbcException }
  * @method static void uopz_extend(string $class, string $parent) { @throws Safe\UopzException }
  * @method static void uopz_implement(string $class, string $interface) { @throws Safe\UopzException }
  * @method static string base64_decode(string $data, bool $strict = false) { @throws Safe\UrlException }
- * @method static array get_headers(string $url, int $format = 0, resource $context = null) { @throws Safe\UrlException }
+ * @method static array get_headers(string $url, int $format = 0, ?resource $context = null) { @throws Safe\UrlException }
  * @method static mixed parse_url(string $url, int $component = -1) { @throws Safe\UrlException }
  * @method static void xdiff_file_bdiff(string $old_file, string $new_file, string $dest) { @throws Safe\XdiffException }
  * @method static void xdiff_file_bpatch(string $file, string $patch, string $dest) { @throws Safe\XdiffException }
@@ -1039,7 +1039,7 @@ namespace Nette;
  * @method static string xdiff_string_patch_binary(string $str, string $patch) { @throws Safe\XdiffException }
  * @method static resource xml_parser_create_ns(string $encoding = null, string $separator = ":") { @throws Safe\XmlException }
  * @method static resource xml_parser_create(string $encoding = null) { @throws Safe\XmlException }
- * @method static void yaml_emit_file(string $filename, $data, int $encoding = YAML_ANY_ENCODING, int $linebreak = YAML_ANY_BREAK, array $callbacks = null) { @throws Safe\YamlException }
+ * @method static void yaml_emit_file(string $filename, $data, int $encoding = YAML_ANY_ENCODING, int $linebreak = YAML_ANY_BREAK, ?array $callbacks = null) { @throws Safe\YamlException }
  * @method static void yaz_close(resource $id) { @throws Safe\YazException }
  * @method static mixed yaz_connect(string $zurl, $options = null) { @throws Safe\YazException }
  * @method static void yaz_database(resource $id, string $databases) { @throws Safe\YazException }
@@ -1047,16 +1047,16 @@ namespace Nette;
  * @method static void yaz_present(resource $id) { @throws Safe\YazException }
  * @method static void yaz_search(resource $id, string $type, string $query) { @throws Safe\YazException }
  * @method static void zip_entry_close(resource $zip_entry) { @throws Safe\ZipException }
- * @method static void zip_entry_open(resource $zip, resource $zip_entry, string $mode = null) { @throws Safe\ZipException }
+ * @method static void zip_entry_open(resource $zip, resource $zip_entry, ?string $mode = null) { @throws Safe\ZipException }
  * @method static string zip_entry_read(resource $zip_entry, int $length = 1024) { @throws Safe\ZipException }
  * @method static string deflate_add(resource $context, string $data, int $flush_mode = ZLIB_SYNC_FLUSH) { @throws Safe\ZlibException }
- * @method static resource deflate_init(int $encoding, array $options = null) { @throws Safe\ZlibException }
+ * @method static resource deflate_init(int $encoding, ?array $options = null) { @throws Safe\ZlibException }
  * @method static void gzclose(resource $zp) { @throws Safe\ZlibException }
  * @method static string gzcompress(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_DEFLATE) { @throws Safe\ZlibException }
- * @method static string gzdecode(string $data, int $length = null) { @throws Safe\ZlibException }
+ * @method static string gzdecode(string $data, ?int $length = null) { @throws Safe\ZlibException }
  * @method static string gzdeflate(string $data, int $level = -1, int $encoding = ZLIB_ENCODING_RAW) { @throws Safe\ZlibException }
  * @method static string gzencode(string $data, int $level = -1, int $encoding_mode = FORCE_GZIP) { @throws Safe\ZlibException }
- * @method static string gzgets(resource $zp, int $length = null) { @throws Safe\ZlibException }
+ * @method static string gzgets(resource $zp, ?int $length = null) { @throws Safe\ZlibException }
  * @method static string gzgetss(resource $zp, int $length, string $allowable_tags = null) { @throws Safe\ZlibException }
  * @method static string gzinflate(string $data, int $length = 0) { @throws Safe\ZlibException }
  * @method static int gzpassthru(resource $zp) { @throws Safe\ZlibException }
@@ -1065,7 +1065,7 @@ namespace Nette;
  * @method static int inflate_get_read_len(resource $resource) { @throws Safe\ZlibException }
  * @method static int inflate_get_status(resource $resource) { @throws Safe\ZlibException }
  * @method static string inflate_add(resource $context, string $encoded_data, int $flush_mode = ZLIB_SYNC_FLUSH) { @throws Safe\ZlibException }
- * @method static resource inflate_init(int $encoding, array $options = null) { @throws Safe\ZlibException }
+ * @method static resource inflate_init(int $encoding, ?array $options = null) { @throws Safe\ZlibException }
  * @method static int readgzfile(string $filename, int $use_include_path = 0) { @throws Safe\ZlibException }
  * @method static string zlib_decode(string $data, int $max_decoded_len = null) { @throws Safe\ZlibException }
  */
@@ -2805,7 +2805,7 @@ final class Safe
 
 
 	/** @throws Safe\ExecException */
-	public static function system(string $command, int &$return_var = null): string
+	public static function system(string $command, ?int &$return_var = null): string
 	{
 		return self::__callStatic(__FUNCTION__, [$command, &$return_var]);
 	}
@@ -2819,21 +2819,21 @@ final class Safe
 
 
 	/** @throws Safe\FtpException */
-	public static function ftp_alloc($ftp_stream, int $filesize, string &$result = null): void
+	public static function ftp_alloc($ftp_stream, int $filesize, ?string &$result = null): void
 	{
 		self::__callStatic(__FUNCTION__, [$ftp_stream, $filesize, &$result]);
 	}
 
 
 	/** @throws Safe\ImageException */
-	public static function getimagesize(string $filename, array &$imageinfo = null): array
+	public static function getimagesize(string $filename, ?array &$imageinfo = null): array
 	{
 		return self::__callStatic(__FUNCTION__, [$filename, &$imageinfo]);
 	}
 
 
 	/** @throws Safe\InfoException */
-	public static function getopt(string $options, array $longopts = null, ?int &$optind = null): array
+	public static function getopt(string $options, ?array $longopts = null, ?int &$optind = null): array
 	{
 		return self::__callStatic(__FUNCTION__, [$options, $longopts, &$optind]);
 	}
@@ -2847,14 +2847,14 @@ final class Safe
 
 
 	/** @throws Safe\LdapException */
-	public static function ldap_exop_passwd($link, string $user = '', string $oldpw = '', string $newpw = '', array &$serverctrls = null)
+	public static function ldap_exop_passwd($link, string $user = '', string $oldpw = '', string $newpw = '', ?array &$serverctrls = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$link, $user, $oldpw, $newpw, &$serverctrls]);
 	}
 
 
 	/** @throws Safe\LdapException */
-	public static function ldap_exop($link, string $reqoid, string $reqdata = null, array $serverctrls = null, ?string &$retdata = null, ?string &$retoid = null)
+	public static function ldap_exop($link, string $reqoid, ?string $reqdata = null, ?array $serverctrls = null, ?string &$retdata = null, ?string &$retoid = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$link, $reqoid, $reqdata, $serverctrls, &$retdata, &$retoid]);
 	}
@@ -2896,7 +2896,7 @@ final class Safe
 
 
 	/** @throws Safe\MysqlndUhException */
-	public static function mysqlnd_uh_set_connection_proxy(\MysqlndUhConnection &$connection_proxy, \mysqli &$mysqli_connection = null): void
+	public static function mysqlnd_uh_set_connection_proxy(\MysqlndUhConnection &$connection_proxy, ?\mysqli &$mysqli_connection = null): void
 	{
 		self::__callStatic(__FUNCTION__, [&$connection_proxy, &$mysqli_connection]);
 	}
@@ -2917,7 +2917,7 @@ final class Safe
 
 
 	/** @throws Safe\NetworkException */
-	public static function fsockopen(string $hostname, int $port = -1, ?int &$errno = null, ?string &$errstr = null, float $timeout = null)
+	public static function fsockopen(string $hostname, int $port = -1, ?int &$errno = null, ?string &$errstr = null, ?float $timeout = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$hostname, $port, &$errno, &$errstr, $timeout]);
 	}
@@ -2959,7 +2959,7 @@ final class Safe
 
 
 	/** @throws Safe\OpensslException */
-	public static function openssl_csr_new(array $dn, &$privkey, array $configargs = null, array $extraattribs = null)
+	public static function openssl_csr_new(array $dn, &$privkey, ?array $configargs = null, ?array $extraattribs = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$dn, &$privkey, $configargs, $extraattribs]);
 	}
@@ -2973,14 +2973,14 @@ final class Safe
 
 
 	/** @throws Safe\OpensslException */
-	public static function openssl_open(string $sealed_data, ?string &$open_data, string $env_key, $priv_key_id, string $method = 'RC4', string $iv = null): void
+	public static function openssl_open(string $sealed_data, ?string &$open_data, string $env_key, $priv_key_id, string $method = 'RC4', ?string $iv = null): void
 	{
 		self::__callStatic(__FUNCTION__, [$sealed_data, &$open_data, $env_key, $priv_key_id, $method, $iv]);
 	}
 
 
 	/** @throws Safe\OpensslException */
-	public static function openssl_pkcs12_export($x509, ?string &$out, $priv_key, string $pass, array $args = null): void
+	public static function openssl_pkcs12_export($x509, ?string &$out, $priv_key, string $pass, ?array $args = null): void
 	{
 		self::__callStatic(__FUNCTION__, [$x509, &$out, $priv_key, $pass, $args]);
 	}
@@ -3001,7 +3001,7 @@ final class Safe
 
 
 	/** @throws Safe\OpensslException */
-	public static function openssl_pkey_export($key, ?string &$out, string $passphrase = null, array $configargs = null): void
+	public static function openssl_pkey_export($key, ?string &$out, ?string $passphrase = null, ?array $configargs = null): void
 	{
 		self::__callStatic(__FUNCTION__, [$key, &$out, $passphrase, $configargs]);
 	}
@@ -3043,7 +3043,7 @@ final class Safe
 
 
 	/** @throws Safe\OpensslException */
-	public static function openssl_seal(string $data, ?string &$sealed_data, ?array &$env_keys, array $pub_key_ids, string $method = 'RC4', string &$iv = null): int
+	public static function openssl_seal(string $data, ?string &$sealed_data, ?array &$env_keys, array $pub_key_ids, string $method = 'RC4', ?string &$iv = null): int
 	{
 		return self::__callStatic(__FUNCTION__, [$data, &$sealed_data, &$env_keys, $pub_key_ids, $method, &$iv]);
 	}
@@ -3078,14 +3078,14 @@ final class Safe
 
 
 	/** @throws Safe\PcreException */
-	public static function preg_match(string $pattern, string $subject, array &$matches = null, int $flags = 0, int $offset = 0): int
+	public static function preg_match(string $pattern, string $subject, ?array &$matches = null, int $flags = 0, int $offset = 0): int
 	{
 		return self::__callStatic(__FUNCTION__, [$pattern, $subject, &$matches, $flags, $offset]);
 	}
 
 
 	/** @throws Safe\PcreException */
-	public static function preg_match_all(string $pattern, string $subject, array &$matches = null, int $flags = PREG_PATTERN_ORDER, int $offset = 0): int
+	public static function preg_match_all(string $pattern, string $subject, ?array &$matches = null, int $flags = PREG_PATTERN_ORDER, int $offset = 0): int
 	{
 		return self::__callStatic(__FUNCTION__, [$pattern, $subject, &$matches, $flags, $offset]);
 	}
@@ -3148,28 +3148,28 @@ final class Safe
 
 
 	/** @throws Safe\StreamException */
-	public static function stream_socket_accept($server_socket, float $timeout = null, ?string &$peername = null)
+	public static function stream_socket_accept($server_socket, ?float $timeout = null, ?string &$peername = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$server_socket, $timeout, &$peername]);
 	}
 
 
 	/** @throws Safe\StreamException */
-	public static function stream_socket_client(string $remote_socket, int &$errno = null, string &$errstr = null, float $timeout = null, int $flags = STREAM_CLIENT_CONNECT, $context = null)
+	public static function stream_socket_client(string $remote_socket, ?int &$errno = null, ?string &$errstr = null, ?float $timeout = null, int $flags = STREAM_CLIENT_CONNECT, $context = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$remote_socket, &$errno, &$errstr, $timeout, $flags, $context]);
 	}
 
 
 	/** @throws Safe\StreamException */
-	public static function stream_socket_server(string $local_socket, int &$errno = null, string &$errstr = null, int $flags = STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $context = null)
+	public static function stream_socket_server(string $local_socket, ?int &$errno = null, ?string &$errstr = null, int $flags = STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $context = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$local_socket, &$errno, &$errstr, $flags, $context]);
 	}
 
 
 	/** @throws Safe\UodbcException */
-	public static function odbc_fetch_into($result_id, ?array &$result_array, int $rownumber = null): int
+	public static function odbc_fetch_into($result_id, ?array &$result_array, ?int $rownumber = null): int
 	{
 		return self::__callStatic(__FUNCTION__, [$result_id, &$result_array, $rownumber]);
 	}
@@ -3183,7 +3183,7 @@ final class Safe
 
 
 	/** @throws Safe\XdiffException */
-	public static function xdiff_string_patch(string $str, string $patch, int $flags = null, ?string &$error = null): string
+	public static function xdiff_string_patch(string $str, string $patch, ?int $flags = null, ?string &$error = null): string
 	{
 		return self::__callStatic(__FUNCTION__, [$str, $patch, $flags, &$error]);
 	}
@@ -3204,21 +3204,21 @@ final class Safe
 
 
 	/** @throws Safe\YamlException */
-	public static function yaml_parse_file(string $filename, int $pos = 0, ?int &$ndocs = null, array $callbacks = null)
+	public static function yaml_parse_file(string $filename, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$filename, $pos, &$ndocs, $callbacks]);
 	}
 
 
 	/** @throws Safe\YamlException */
-	public static function yaml_parse_url(string $url, int $pos = 0, ?int &$ndocs = null, array $callbacks = null)
+	public static function yaml_parse_url(string $url, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$url, $pos, &$ndocs, $callbacks]);
 	}
 
 
 	/** @throws Safe\YamlException */
-	public static function yaml_parse(string $input, int $pos = 0, ?int &$ndocs = null, array $callbacks = null)
+	public static function yaml_parse(string $input, int $pos = 0, ?int &$ndocs = null, ?array $callbacks = null)
 	{
 		return self::__callStatic(__FUNCTION__, [$input, $pos, &$ndocs, $callbacks]);
 	}
@@ -3232,7 +3232,7 @@ final class Safe
 
 
 	/** @throws Safe\YazException */
-	public static function yaz_wait(array &$options = null)
+	public static function yaz_wait(?array &$options = null)
 	{
 		return self::__callStatic(__FUNCTION__, [&$options]);
 	}
